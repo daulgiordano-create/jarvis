@@ -12,6 +12,7 @@ jobs:
       - name: Preparar proyecto y motor
         run: |
           unzip -o jarvis.zip
+          sed -i 's/Process motor;/java.lang.Process motor;/' app/src/main/java/pe/jarvis/Main.java
           curl -fL -o ll.tgz https://github.com/ggml-org/llama.cpp/releases/download/b13368/llama-b13368-bin-android-arm64.tar.gz
           mkdir ll && tar xzf ll.tgz -C ll
           J=app/src/main/jniLibs/arm64-v8a && mkdir -p $J
